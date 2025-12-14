@@ -1,0 +1,240 @@
+﻿@model List<FormulaireSOLID.ViewModels.ProductViewModel>
+@{
+    ViewData["Title"] = "Suppression multiple";
+    var bodyClass = ViewBag.BodyClass ?? "bg-light";
+}
+
+<div class="container mt-4 @bodyClass">
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-trash"></i> @ViewData["Title"]
+                    </h3>
+                </div>
+                <div class="card-body">
+                    @if (Model == null || !Model.Any())
+                    {
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            Aucun produit à supprimer.
+                            <a asp-action="Index" class="alert-link">Retour à la liste</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <h5><i class="bi bi-exclamation-triangle"></i> Attention !</h5>
+                            <p class="mb-0">
+                                Sélectionnez les produits à supprimer. Cette action est irréversible.
+                                Les produits supprimés ne pourront pas être récupérés.
+                            </p>
+                        </div>
+
+                        <form asp-action="BulkDelete" method="post" id="bulkDeleteForm">
+                            @Html.AntiForgeryToken()
+
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 40px;">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="selectAllBulk">
+                                                </div>
+                                            </th>
+                                            <th>Code</th>
+                                            <th>Libellé</th>
+                                            <th>Prix</th>
+                                            <th>Livraison</th>
+                                            <th>Date d'ajout</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (int i = 0; i < Model.Count; i++)
+                                        {
+                                            var product = Model[i];
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input product-select"
+                                                               type="checkbox" name="productIds"
+                                                               value="@i" id="bulk-product-@i">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-primary">@product.Code</span>
+                                                </td>
+                                                <td>
+                                                    <strong>@product.Libelle</strong>
+                                                    @if (!string.IsNullOrEmpty(product.Description))
+                                                    {
+                                                        <small class="text-muted d-block">
+                                                            @product.Description.Substring(0, Math.Min(50, product.Description.Length))...
+                                                        </small>
+                                                    }
+                                                </td>
+                                                <td class="text-success fw-bold">
+                                                    @product.Prix.ToString("C")
+                                                </td>
+                                                <td>
+                                                    @if (product.AvecLivraison)
+                                                    {
+                                                        <span class="badge bg-success">Oui</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-secondary">Non</span>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <small class="text-muted">
+                                                        @DateTime.Now.AddDays(-i).ToString("dd/MM/yyyy")
+                                                    </small>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="card mt-3">
+                                <div class="card-body">
+                                    <h6>Résumé de la sélection</h6>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p id="selectedCount">Aucun produit sélectionné</p>
+                                            <p id="selectedTotal" class="text-success">Total: 0,00 €</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="confirmationTextBulk" class="form-label">
+                                                    Tapez <strong>"SUPPRIMER TOUT"</strong> pour confirmer :
+                                                </label>
+                                                <input type="text" id="confirmationTextBulk"
+                                                       class="form-control" placeholder="SUPPRIMER TOUT" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <div>
+                                    <a asp-action="Index" class="btn btn-outline-secondary">
+                                        <i class="bi bi-arrow-left"></i> Annuler
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning ms-2"
+                                            onclick="document.querySelectorAll('.product-select').forEach(cb => cb.checked = false); updateSelection()">
+                                        <i class="bi bi-x-circle"></i> Tout désélectionner
+                                    </button>
+                                </div>
+                                <div>
+                                    <button type="submit" id="bulkDeleteButton"
+                                            class="btn btn-danger" disabled>
+                                        <i class="bi bi-trash"></i> Supprimer la sélection
+                                        (<span id="deleteCount">0</span>)
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectAll = document.getElementById('selectAllBulk');
+            const productChecks = document.querySelectorAll('.product-select');
+            const bulkDeleteButton = document.getElementById('bulkDeleteButton');
+            const confirmationInput = document.getElementById('confirmationTextBulk');
+            const selectedCount = document.getElementById('selectedCount');
+            const deleteCount = document.getElementById('deleteCount');
+            const selectedTotal = document.getElementById('selectedTotal');
+
+            // Sélectionner/désélectionner tout
+            if (selectAll) {
+                selectAll.addEventListener('change', function() {
+                    productChecks.forEach(checkbox => {
+                        checkbox.checked = this.checked;
+                    });
+                    updateSelection();
+                });
+            }
+
+            // Mettre à jour la sélection
+            function updateSelection() {
+                const checkedBoxes = document.querySelectorAll('.product-select:checked');
+                const count = checkedBoxes.length;
+                const countText = count === 0 ? 'Aucun produit sélectionné' :
+                                 count === 1 ? '1 produit sélectionné' :
+                                 `${count} produits sélectionnés`;
+
+                selectedCount.textContent = countText;
+                deleteCount.textContent = count;
+
+                // Calculer le total des prix
+                let total = 0;
+                checkedBoxes.forEach(checkbox => {
+                    const row = checkbox.closest('tr');
+                    const priceCell = row.querySelector('td:nth-child(4)');
+                    if (priceCell) {
+                        const priceText = priceCell.textContent.trim();
+                        const price = parseFloat(priceText.replace(/[^0-9.,]/g, '').replace(',', '.'));
+                        if (!isNaN(price)) {
+                            total += price;
+                        }
+                    }
+                });
+
+                selectedTotal.textContent = `Total: ${total.toFixed(2)} €`;
+
+                // Activer/désactiver le bouton
+                const isConfirmed = confirmationInput.value.toUpperCase() === 'SUPPRIMER TOUT';
+                bulkDeleteButton.disabled = count === 0 || !isConfirmed;
+            }
+
+            // Écouter les changements sur les cases à cocher
+            productChecks.forEach(checkbox => {
+                checkbox.addEventListener('change', updateSelection);
+            });
+
+            // Confirmation texte
+            confirmationInput.addEventListener('input', function() {
+                const isConfirmed = this.value.toUpperCase() === 'SUPPRIMER TOUT';
+
+                if (isConfirmed) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                }
+
+                updateSelection();
+            });
+
+            // Confirmation avant suppression
+            bulkDeleteButton.addEventListener('click', function(e) {
+                const checkedCount = document.querySelectorAll('.product-select:checked').length;
+                if (checkedCount === 0) {
+                    e.preventDefault();
+                    alert('Veuillez sélectionner au moins un produit');
+                    return;
+                }
+
+                if (!confirm(`Êtes-vous sûr de vouloir supprimer ${checkedCount} produit(s) ?`)) {
+                    e.preventDefault();
+                }
+            });
+
+            // Initialiser
+            updateSelection();
+        });
+    </script>
+}

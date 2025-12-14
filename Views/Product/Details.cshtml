@@ -1,0 +1,232 @@
+﻿@model FormulaireSOLID.ViewModels.ProductViewModel
+@{
+    ViewData["Title"] = "Détails du produit";
+    var bodyClass = ViewBag.BodyClass ?? "bg-light";
+}
+
+<div class="container mt-4 @bodyClass">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0">
+                            <i class="bi bi-info-circle"></i> @ViewData["Title"]
+                        </h3>
+                        <span class="badge bg-light text-dark">ID: @ViewBag.ProductId</span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <div class="mb-3">
+                                <i class="bi bi-box-seam" style="font-size: 5rem; color: #0dcaf0;"></i>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a asp-action="Edit" asp-route-id="@ViewBag.ProductId"
+                                   class="btn btn-warning">
+                                    <i class="bi bi-pencil"></i> Modifier
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@ViewBag.ProductId"
+                                   class="btn btn-outline-danger">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-header bg-light">
+                                            <h6 class="mb-0">
+                                                <i class="bi bi-tag"></i> Information produit
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <dl>
+                                                <dt>Code produit :</dt>
+                                                <dd>
+                                                    <span class="badge bg-primary fs-6">@Model.Code</span>
+                                                </dd>
+
+                                                <dt>Libellé :</dt>
+                                                <dd class="fs-5 fw-bold">@Model.Libelle</dd>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-header bg-light">
+                                            <h6 class="mb-0">
+                                                <i class="bi bi-currency-euro"></i> Prix
+                                            </h6>
+                                        </div>
+                                        <div class="card-body text-center">
+                                            <h2 class="text-success">@Model.Prix.ToString("C")</h2>
+                                            <small class="text-muted">Prix unitaire TTC</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-header bg-light">
+                                            <h6 class="mb-0">
+                                                <i class="bi bi-truck"></i> Livraison
+                                            </h6>
+                                        </div>
+                                        <div class="card-body text-center">
+                                            @if (Model.AvecLivraison)
+                                            {
+                                                <span class="badge bg-success fs-6">
+                                                    <i class="bi bi-check-circle"></i> Incluse
+                                                </span>
+                                                <p class="mt-2 mb-0 text-muted">Frais de port offerts</p>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary fs-6">
+                                                    <i class="bi bi-x-circle"></i> Non incluse
+                                                </span>
+                                                <p class="mt-2 mb-0 text-muted">Frais à calculer</p>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-header bg-light">
+                                            <h6 class="mb-0">
+                                                <i class="bi bi-credit-card"></i> Paiements acceptés
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            @if (Model.OptionsPaiement != null && Model.OptionsPaiement.Any())
+                                            {
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    @foreach (var opt in Model.OptionsPaiement)
+                                                    {
+                                                        if (Model.AllOptionsPaiement.ContainsKey(opt))
+                                                        {
+                                                            <span class="badge bg-info p-2">
+                                                                <i class="bi bi-credit-card"></i>
+                                                                @Model.AllOptionsPaiement[opt]
+                                                            </span>
+                                                        }
+                                                    }
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <p class="text-muted text-center">
+                                                    <i class="bi bi-exclamation-circle"></i>
+                                                    Aucune option de paiement définie
+                                                </p>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h6 class="mb-0">
+                                        <i class="bi bi-card-text"></i> Description
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    @if (string.IsNullOrEmpty(Model.Description))
+                                    {
+                                        <p class="text-muted text-center fst-italic">
+                                            Aucune description disponible
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <p class="mb-0">@Model.Description</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-clock"></i>
+                            Dernière consultation : @DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")
+                        </small>
+                        <div>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Retour à la liste
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section actions rapides -->
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6><i class="bi bi-lightning"></i> Actions rapides</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-action="Create" class="btn btn-outline-success">
+                            <i class="bi bi-plus-circle"></i> Nouveau produit similaire
+                        </a>
+                        <button class="btn btn-outline-primary"
+                                onclick="navigator.clipboard.writeText('@Model.Code - @Model.Libelle - @Model.Prix.ToString("C")')">
+                            <i class="bi bi-clipboard"></i> Copier les infos
+                        </button>
+                        <a href="javascript:window.print()" class="btn btn-outline-dark">
+                            <i class="bi bi-printer"></i> Imprimer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation d'affichage
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Feedback copie presse-papier
+            const copyButton = document.querySelector('button[onclick*="clipboard.writeText"]');
+            if (copyButton) {
+                copyButton.addEventListener('click', function() {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="bi bi-check-circle"></i> Copié !';
+                    this.classList.remove('btn-outline-primary');
+                    this.classList.add('btn-success');
+
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.classList.remove('btn-success');
+                        this.classList.add('btn-outline-primary');
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+}

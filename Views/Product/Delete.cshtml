@@ -1,0 +1,163 @@
+﻿@model FormulaireSOLID.ViewModels.ProductViewModel
+@{
+    ViewData["Title"] = "Supprimer le produit";
+    var bodyClass = ViewBag.BodyClass ?? "bg-light";
+}
+
+<div class="container mt-5 @bodyClass">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> @ViewData["Title"]
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-trash" style="font-size: 4rem; color: #dc3545;"></i>
+                    </div>
+
+                    <div class="alert alert-danger">
+                        <h5 class="alert-heading">Attention !</h5>
+                        <p class="mb-0">
+                            Vous êtes sur le point de supprimer définitivement ce produit.
+                            Cette action est irréversible.
+                        </p>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5>Détails du produit à supprimer :</h5>
+                            <dl class="row mt-3">
+                                <dt class="col-sm-4">Libellé :</dt>
+                                <dd class="col-sm-8">
+                                    <strong>@Model.Libelle</strong>
+                                </dd>
+
+                                <dt class="col-sm-4">Code :</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-primary">@Model.Code</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Prix :</dt>
+                                <dd class="col-sm-8">
+                                    <span class="text-success fw-bold">@Model.Prix.ToString("C")</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Livraison :</dt>
+                                <dd class="col-sm-8">
+                                    @if (Model.AvecLivraison)
+                                    {
+                                        <span class="badge bg-success">Incluse</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Non incluse</span>
+                                    }
+                                </dd>
+
+                                @if (!string.IsNullOrEmpty(Model.Description))
+                                {
+                                    <dt class="col-sm-4">Description :</dt>
+                                    <dd class="col-sm-8">
+                                        <small>@Model.Description</small>
+                                    </dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@ViewBag.ProductId" />
+
+                        <div class="form-group mb-4">
+                            <label for="confirmationText" class="form-label">
+                                Tapez <strong>"SUPPRIMER"</strong> pour confirmer :
+                            </label>
+                            <input type="text" id="confirmationText" class="form-control"
+                                   placeholder="SUPPRIMER" required />
+                            <div class="form-text text-danger">
+                                Cette mesure de sécurité empêche les suppressions accidentelles.
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" id="deleteButton" class="btn btn-danger" disabled>
+                                <i class="bi bi-trash"></i> Confirmer la suppression
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Annuler et retourner à la liste
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-muted text-center">
+                    <small>
+                        <i class="bi bi-shield-exclamation"></i>
+                        ID produit: @ViewBag.ProductId •
+                        Date: @DateTime.Now.ToString("dd/MM/yyyy")
+                    </small>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6><i class="bi bi-lightbulb"></i> Suggestions</h6>
+                    <p class="mb-2">
+                        Au lieu de supprimer, vous pourriez :
+                    </p>
+                    <ul class="mb-0">
+                        <li>
+                            <a asp-action="Edit" asp-route-id="@ViewBag.ProductId"
+                               class="text-decoration-none">
+                                <i class="bi bi-pencil"></i> Modifier le produit
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-action="Details" asp-route-id="@ViewBag.ProductId"
+                               class="text-decoration-none">
+                                <i class="bi bi-eye"></i> Voir les détails
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-action="Create" class="text-decoration-none">
+                                <i class="bi bi-plus-circle"></i> Créer un nouveau produit
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const confirmationInput = document.getElementById('confirmationText');
+            const deleteButton = document.getElementById('deleteButton');
+
+            confirmationInput.addEventListener('input', function() {
+                const isConfirmed = this.value.toUpperCase() === 'SUPPRIMER';
+                deleteButton.disabled = !isConfirmed;
+
+                if (isConfirmed) {
+                    confirmationInput.classList.remove('is-invalid');
+                    confirmationInput.classList.add('is-valid');
+                } else {
+                    confirmationInput.classList.remove('is-valid');
+                    confirmationInput.classList.add('is-invalid');
+                }
+            });
+
+            // Confirmation supplémentaire
+            deleteButton.addEventListener('click', function(e) {
+                if (!confirm('Êtes-vous ABSOLUMENT sûr de vouloir supprimer ce produit ?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}

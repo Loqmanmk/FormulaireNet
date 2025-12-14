@@ -1,0 +1,175 @@
+﻿@model FormulaireSOLID.ViewModels.ProductViewModel
+@{
+    ViewData["Title"] = "Modifier le produit";
+    var bodyClass = ViewBag.BodyClass ?? "bg-light";
+}
+
+<div class="container mt-4 @bodyClass">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="mb-0">
+                        <i class="bi bi-pencil-square"></i> @ViewData["Title"]
+                    </h3>
+                    <small class="text-muted">ID: @ViewBag.ProductId</small>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@ViewBag.ProductId" />
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            Vous modifiez le produit : <strong>@Model.Libelle</strong>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Libelle" class="form-label">Libellé *</label>
+                                    <input asp-for="Libelle" class="form-control" />
+                                    <span asp-validation-for="Libelle" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Code" class="form-label">Code produit *</label>
+                                    <input asp-for="Code" class="form-control" />
+                                    <span asp-validation-for="Code" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label asp-for="Prix" class="form-label">Prix *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">€</span>
+                                        <input asp-for="Prix" type="number" step="0.01" min="0.01" class="form-control" />
+                                    </div>
+                                    <span asp-validation-for="Prix" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label class="form-label">Livraison *</label>
+                                    <div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio"
+                                                   asp-for="AvecLivraison" value="true"
+                                                   id="edit-livraison-oui" />
+                                            <label class="form-check-label" for="edit-livraison-oui">
+                                                Avec livraison
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio"
+                                                   asp-for="AvecLivraison" value="false"
+                                                   id="edit-livraison-non" />
+                                            <label class="form-check-label" for="edit-livraison-non">
+                                                Sans livraison
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="AvecLivraison" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="form-label">Options de paiement *</label>
+                            <div class="row">
+                                @foreach (var option in Model.AllOptionsPaiement)
+                                {
+                                    <div class="col-md-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox"
+                                                   name="OptionsPaiement" value="@option.Key"
+                                                   id="edit-option-@option.Key"
+                                                   @(Model.OptionsPaiement?.Contains(option.Key) == true ? "checked" : "") />
+                                            <label class="form-check-label" for="edit-option-@option.Key">
+                                                @option.Value
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <span asp-validation-for="OptionsPaiement" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <a asp-action="Index" class="btn btn-outline-secondary me-2">
+                                    <i class="bi bi-arrow-left"></i> Annuler
+                                </a>
+                                <a asp-action="Details" asp-route-id="@ViewBag.ProductId"
+                                   class="btn btn-outline-info">
+                                    <i class="bi bi-eye"></i> Voir détails
+                                </a>
+                            </div>
+                            <div>
+                                <button type="reset" class="btn btn-outline-warning me-2">
+                                    <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+                                </button>
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="bi bi-check-circle"></i> Enregistrer les modifications
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-muted">
+                    <div class="row">
+                        <div class="col">
+                            <small>
+                                <i class="bi bi-clock"></i>
+                                Dernière modification: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+                        </div>
+                        <div class="col-auto">
+                            <a asp-action="Delete" asp-route-id="@ViewBag.ProductId"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Supprimer ce produit ?')">
+                                <i class="bi bi-trash"></i> Supprimer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pré-sélection des options de paiement
+            const checkboxes = document.querySelectorAll('input[name="OptionsPaiement"]');
+            checkboxes.forEach(checkbox => {
+                const isChecked = checkbox.hasAttribute('checked');
+                if (isChecked) {
+                    checkbox.setAttribute('checked', 'checked');
+                }
+            });
+
+            // Confirmation avant réinitialisation
+            const resetButton = document.querySelector('button[type="reset"]');
+            if (resetButton) {
+                resetButton.addEventListener('click', function(e) {
+                    if (!confirm('Réinitialiser tous les champs ?')) {
+                        e.preventDefault();
+                    }
+                });
+            }
+        });
+    </script>
+}

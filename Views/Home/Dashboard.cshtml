@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-speedometer2"></i> Bienvenue, @ViewBag.UserName
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card bg-primary text-white mb-3">
+                                <div class="card-body text-center">
+                                    <h5><i class="bi bi-person-badge"></i></h5>
+                                    <h6>Rôle</h6>
+                                    <h4>@ViewBag.UserRole</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-success text-white mb-3">
+                                <div class="card-body text-center">
+                                    <h5><i class="bi bi-calendar-check"></i></h5>
+                                    <h6>Session active</h6>
+                                    <h4>Connecté</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-warning text-dark mb-3">
+                                <div class="card-body text-center">
+                                    <h5><i class="bi bi-clock-history"></i></h5>
+                                    <h6>Dernière déconnexion</h6>
+                                    <h6>@(ViewBag.LastLogout ?? "Première connexion")</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5>Actions disponibles :</h5>
+                        <div class="list-group">
+                            <a asp-controller="Product" asp-action="Index"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-box me-2"></i>Gérer mes produits
+                            </a>
+                            <a asp-controller="User" asp-action="Profile"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-person me-2"></i>Modifier mon profil
+                            </a>
+                            @if (ViewBag.UserRole == "Admin")
+                            {
+                                <a asp-controller="Home" asp-action="Admin"
+                                   class="list-group-item list-group-item-action list-group-item-warning">
+                                    <i class="bi bi-shield-lock me-2"></i>Zone d'administration
+                                </a>
+                            }
+                            <a asp-controller="User" asp-action="Logout"
+                               class="list-group-item list-group-item-action list-group-item-danger">
+                                <i class="bi bi-box-arrow-right me-2"></i>Déconnexion
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

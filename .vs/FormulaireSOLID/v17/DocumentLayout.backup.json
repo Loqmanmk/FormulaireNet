@@ -1,0 +1,411 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\filters\\adminfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:filters\\adminfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\product\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\product\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\product\\bulkdelete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\product\\bulkdelete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\user\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\user\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\views\\user\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:views\\user\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\controllers\\themecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:controllers\\themecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\filters\\loggingfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:filters\\loggingfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\filters\\themefilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:filters\\themefilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\filters\\authenticationfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:filters\\authenticationfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\viewmodels\\productviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:viewmodels\\productviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\viewmodels\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:viewmodels\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|c:\\users\\oujdq\\desktop\\asp .net\\formulairesolid\\formulairesolid.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B966A43F-220D-47EA-BF44-019F51E266D8}|FormulaireSOLID.csproj|solutionrelative:formulairesolid.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Product\\Edit.cshtml",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAcwK4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T03:17:53.125Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Delete.cshtml",
+              "RelativeToolTip": "Views\\Product\\Delete.cshtml",
+              "ViewState": "AgIAAHwAAAAAAAAAAAAcwKIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T03:17:22.602Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BulkDelete.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\BulkDelete.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\BulkDelete.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\BulkDelete.cshtml",
+              "RelativeToolTip": "Views\\Product\\BulkDelete.cshtml",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAcwO8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T03:16:46.976Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Details.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Details.cshtml",
+              "RelativeToolTip": "Views\\Product\\Details.cshtml",
+              "ViewState": "AgIAAMEAAAAAAAAAAAAcwOcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T03:16:12.787Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-14T02:48:31.708Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAvwFEAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:48:05.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Home\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Home\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Home\\Dashboard.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAAAgwEgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T02:47:44.601Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAEIAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T02:46:32.56Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Index.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAAsBAAAAAAAAAAAcwDEBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T02:45:47.531Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Create.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\Product\\Create.cshtml",
+              "RelativeToolTip": "Views\\Product\\Create.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAcwLYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T02:45:11.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\User\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\Login.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\User\\Login.cshtml",
+              "RelativeToolTip": "Views\\User\\Login.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAAAcwDwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T02:44:08.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\User\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\Register.cshtml",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Views\\User\\Register.cshtml",
+              "RelativeToolTip": "Views\\User\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-14T02:43:31.252Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ThemeController.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\ThemeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ThemeController.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\ThemeController.cs",
+              "RelativeToolTip": "Controllers\\ThemeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:41:10.056Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:39:59.956Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Controllers\\UserController.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAABsAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:38:58.607Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminFilter.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\AdminFilter.cs",
+              "RelativeDocumentMoniker": "Filters\\AdminFilter.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\AdminFilter.cs",
+              "RelativeToolTip": "Filters\\AdminFilter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:38:02.382Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LoggingFilter.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\LoggingFilter.cs",
+              "RelativeDocumentMoniker": "Filters\\LoggingFilter.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\LoggingFilter.cs",
+              "RelativeToolTip": "Filters\\LoggingFilter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:37:37.45Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ThemeFilter.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\ThemeFilter.cs",
+              "RelativeDocumentMoniker": "Filters\\ThemeFilter.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\ThemeFilter.cs",
+              "RelativeToolTip": "Filters\\ThemeFilter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:37:02.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AuthenticationFilter.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\AuthenticationFilter.cs",
+              "RelativeDocumentMoniker": "Filters\\AuthenticationFilter.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Filters\\AuthenticationFilter.cs",
+              "RelativeToolTip": "Filters\\AuthenticationFilter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:36:29.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ProductViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\ViewModels\\ProductViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ProductViewModel.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\ViewModels\\ProductViewModel.cs",
+              "RelativeToolTip": "ViewModels\\ProductViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:15:15.806Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "UserViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\ViewModels\\UserViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\UserViewModel.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\ViewModels\\UserViewModel.cs",
+              "RelativeToolTip": "ViewModels\\UserViewModel.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:14:17.104Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "FormulaireSOLID",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\FormulaireSOLID.csproj",
+              "RelativeDocumentMoniker": "FormulaireSOLID.csproj",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\FormulaireSOLID.csproj",
+              "RelativeToolTip": "FormulaireSOLID.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-14T02:08:42.739Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\oujdq\\Desktop\\ASP .Net\\FormulaireSOLID\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T02:08:19.676Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

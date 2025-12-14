@@ -1,0 +1,262 @@
+﻿
+
+@{
+    var theme = ViewBag.Theme ?? "light";
+    var bodyClass = ViewBag.BodyClass ?? "bg-light";
+    var userLogin = Context.Session.GetString("UserLogin");
+    var userName = Context.Session.GetString("UserNom");
+    var userRole = Context.Session.GetString("UserRole");
+}
+
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="@theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Formulaire SOLID</title>
+
+    <!-- Bootstrap 5 avec thème -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- Style personnalisé -->
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .theme-switcher {
+            cursor: pointer;
+        }
+
+        .session-info {
+            font-size: 0.9rem;
+        }
+
+        .product-card {
+            transition: transform 0.2s;
+        }
+
+            .product-card:hover {
+                transform: translateY(-5px);
+            }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="@bodyClass">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3
+                    @(theme == "dark" ? "navbar-dark bg-dark" : "navbar-light bg-light")">
+            @if (userRole == "Admin")
+            {
+                <li class="nav-item">
+                    <a class="nav-link text-warning" asp-controller="Product" asp-action="ResetProducts"
+                       onclick="return confirm('Réinitialiser tous les produits ?')">
+                        <i class="bi bi-arrow-clockwise"></i> Réinitialiser produits
+                    </a>
+                </li>
+            }
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-shop"></i> Formulaire SOLID
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house"></i> Accueil
+                            </a>
+                        </li>
+
+                        @if (!string.IsNullOrEmpty(userLogin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Dashboard">
+                                    <i class="bi bi-speedometer2"></i> Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Product" asp-action="Index">
+                                    <i class="bi bi-box"></i> Produits
+                                </a>
+                            </li>
+
+                            @if (userRole == "Admin")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-warning" asp-controller="Home" asp-action="Admin">
+                                        <i class="bi bi-shield-lock"></i> Admin
+                                    </a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="User" asp-action="Login">
+                                    <i class="bi bi-box-arrow-in-right"></i> Connexion
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="User" asp-action="Register">
+                                    <i class="bi bi-person-plus"></i> Inscription
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        @if (!string.IsNullOrEmpty(userLogin))
+                        {
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown">
+                                    <i class="bi bi-person-circle"></i> @userName
+                                    @if (userRole == "Admin")
+                                    {
+                                        <span class="badge bg-danger ms-1">Admin</span>
+                                    }
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="User" asp-action="Profile">
+                                            <i class="bi bi-person"></i> Mon profil
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form id="themeForm" method="post" asp-controller="Theme" asp-action="Switch">
+                                            <input type="hidden" name="theme" id="themeValue" />
+                                            <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                                        </form>
+
+                                        <a class="dropdown-item theme-switcher" onclick="switchTheme()">
+                                            @if (theme == "dark")
+                                            {
+                                                <i class="bi bi-sun"></i>
+                                          
+                                                                                    }
+                                            else
+                                            {
+                                                <i class="bi bi-moon"></i>
+                                           
+                                                                                }
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item text-danger" asp-controller="User" asp-action="Logout">
+                                            <i class="bi bi-box-arrow-right"></i> Déconnexion
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- Switcher de thème pour les non-connectés -->
+                            <form method="post" asp-controller="Theme" asp-action="Switch" class="d-inline">
+                                <input type="hidden" name="theme"
+                                       value="@(theme == "light" ? "dark" : "light")" />
+                                <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                    @if (theme == "dark")
+                                    {
+                                        <i class="bi bi-sun"></i>
+                                    
+                                                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-moon"></i>
+                                
+                                                                }
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted @(theme == "dark" ? "bg-dark" : "bg-light")">
+        <div class="container py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    &copy; 2024 - Formulaire SOLID -
+                    <a asp-controller="Home" asp-action="Privacy">Confidentialité</a>
+                </div>
+                <div class="col-md-6 text-md-end session-info">
+                    @if (!string.IsNullOrEmpty(userLogin))
+                    {
+                        <span>Connecté en tant que : <strong>@userLogin</strong></span>
+                        <span class="mx-2">•</span>
+                        <span>Thème : @theme</span>
+                        @if (!string.IsNullOrEmpty(ViewBag.LastLogout))
+                        {
+                            <span class="mx-2">•</span>
+                            <span>Dernière déco : @ViewBag.LastLogout</span>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function switchTheme() {
+            const currentTheme = '@theme';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.getElementById('themeValue').value = newTheme;
+            document.getElementById('themeForm').submit();
+        }
+
+        // Validation côté client
+        document.addEventListener('DOMContentLoaded', function() {
+            // Active Bootstrap validation
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+
+            // Confirmation de suppression
+            const deleteForms = document.querySelectorAll('form[onsubmit*="confirm"]');
+            deleteForms.forEach(form => {
+                form.onsubmit = () => confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

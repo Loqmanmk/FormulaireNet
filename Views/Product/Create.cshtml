@@ -1,0 +1,183 @@
+﻿@model FormulaireSOLID.ViewModels.ProductViewModel
+@{
+    ViewData["Title"] = "Ajouter un produit";
+    var bodyClass = ViewBag.BodyClass ?? "bg-light";
+}
+
+<div class="container mt-4 @bodyClass">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-plus-circle"></i> @ViewData["Title"]
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Libelle" class="form-label">
+                                        <i class="bi bi-tag"></i> Libellé *
+                                    </label>
+                                    <input asp-for="Libelle" class="form-control"
+                                           placeholder="Ex: iPhone 15 Pro" />
+                                    <span asp-validation-for="Libelle" class="text-danger small"></span>
+                                    <div class="form-text">3 à 100 caractères, lettres et chiffres</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Code" class="form-label">
+                                        <i class="bi bi-upc"></i> Code produit *
+                                    </label>
+                                    <input asp-for="Code" class="form-control"
+                                           placeholder="Ex: PROD-001-2024" />
+                                    <span asp-validation-for="Code" class="text-danger small"></span>
+                                    <div class="form-text">Code unique d'identification</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="form-label">
+                                <i class="bi bi-card-text"></i> Description
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4"
+                                      placeholder="Description détaillée du produit..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                            <div class="form-text">Optionnel, 500 caractères maximum</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label asp-for="Prix" class="form-label">
+                                        <i class="bi bi-currency-euro"></i> Prix *
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">€</span>
+                                        <input asp-for="Prix" type="number" step="0.01" min="0.01"
+                                               class="form-control" placeholder="0,00" />
+                                    </div>
+                                    <span asp-validation-for="Prix" class="text-danger small"></span>
+                                    <div class="form-text">Prix unitaire TTC</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label class="form-label">
+                                        <i class="bi bi-truck"></i> Livraison *
+                                    </label>
+                                    <div class="border rounded p-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio"
+                                                   asp-for="AvecLivraison" value="true"
+                                                   id="livraison-oui" checked />
+                                            <label class="form-check-label" for="livraison-oui">
+                                                <span class="badge bg-success">Livraison incluse</span>
+                                                <small class="text-muted d-block">Frais de port offerts</small>
+                                            </label>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input" type="radio"
+                                                   asp-for="AvecLivraison" value="false"
+                                                   id="livraison-non" />
+                                            <label class="form-check-label" for="livraison-non">
+                                                <span class="badge bg-secondary">Sans livraison</span>
+                                                <small class="text-muted d-block">Frais à calculer</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="AvecLivraison" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="form-label">
+                                <i class="bi bi-credit-card"></i> Options de paiement *
+                            </label>
+                            <div class="border rounded p-3">
+                                <div class="row">
+                                    @foreach (var option in Model.AllOptionsPaiement)
+                                    {
+                                        <div class="col-md-4 mb-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"
+                                                       name="OptionsPaiement" value="@option.Key"
+                                                       id="option-@option.Key" />
+                                                <label class="form-check-label" for="option-@option.Key">
+                                                    <i class="bi bi-circle"></i> @option.Value
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <span asp-validation-for="OptionsPaiement" class="text-danger small"></span>
+                            <div class="form-text">Sélectionnez au moins une option</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Retour à la liste
+                            </a>
+                            <div>
+                                <button type="reset" class="btn btn-outline-warning me-2">
+                                    <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-check-circle"></i> Enregistrer le produit
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-muted">
+                    <small>
+                        <i class="bi bi-info-circle"></i>
+                        Les champs marqués d'un * sont obligatoires.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Calcul automatique du prix TTC
+            const prixInput = document.querySelector('input[name="Prix"]');
+            if (prixInput) {
+                prixInput.addEventListener('change', function() {
+                    let value = parseFloat(this.value);
+                    if (!isNaN(value) && value > 0) {
+                        // Formatage avec 2 décimales
+                        this.value = value.toFixed(2);
+                    }
+                });
+            }
+
+            // Afficher/masquer les détails selon les options
+            const checkboxes = document.querySelectorAll('input[name="OptionsPaiement"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkedCount = document.querySelectorAll('input[name="OptionsPaiement"]:checked').length;
+                    const errorSpan = document.querySelector('span[data-valmsg-for="OptionsPaiement"]');
+
+                    if (checkedCount === 0 && errorSpan) {
+                        errorSpan.textContent = 'Veuillez sélectionner au moins une option de paiement';
+                    } else if (errorSpan) {
+                        errorSpan.textContent = '';
+                    }
+                });
+            });
+        });
+    </script>
+}
